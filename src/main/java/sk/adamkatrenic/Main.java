@@ -131,13 +131,13 @@ public class Main {
     private static RouletteNumber spinAndShow(RouletteEngine engine) {
         System.out.println(CYAN + "\n🎡 Točíme..." + RESET);
         RouletteNumber r = engine.spin();
-        String colorStr = switch (r.getColor()) {
+        String colorStr = switch (r.color()) {
             case RED   -> RED   + "🔴 ČERVENÁ";
             case BLACK -> "⚫ ČIERNA";
             case GREEN -> GREEN + "🟢 ZELENÁ";
         };
         System.out.printf("  Výsledok: " + BOLD + "%s %s%2d%s%n" + RESET,
-                colorStr, YELLOW, r.getValue(), RESET);
+                colorStr, YELLOW, r.value(), RESET);
         return r;
     }
 
@@ -147,7 +147,7 @@ public class Main {
         double delta = won ? payout - bet : bet;
         if (won) System.out.println(GREEN + "🎉 VÝHRA! +" + String.format("%.2f", payout - bet) + "€" + RESET);
         else     System.out.println(RED   + "😞 Prehra. -" + String.format("%.2f", bet) + "€" + RESET);
-        stats.recordResult(r.getValue(), r.getColor(), won, delta);
+        stats.recordResult(r.value(), r.color(), won, delta);
     }
 
     private static void printMenu() {

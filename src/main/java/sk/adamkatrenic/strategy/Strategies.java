@@ -20,7 +20,7 @@ public final class Strategies {
 
         @Override
         public double calculatePayout(RouletteNumber result, double bet) {
-            return result.getValue() == pickedNumber ? bet * 36 : 0;
+            return result.value() == pickedNumber ? bet * 36 : 0;
         }
 
         @Override public String getName()         { return "Straight Up (" + pickedNumber + ")"; }
@@ -40,7 +40,7 @@ public final class Strategies {
 
         @Override
         public double calculatePayout(RouletteNumber result, double bet) {
-            return result.getColor() == pickedColor ? bet * 2 : 0;
+            return result.color() == pickedColor ? bet * 2 : 0;
         }
 
         @Override public String getName()         { return "Color (" + pickedColor + ")"; }
@@ -56,7 +56,7 @@ public final class Strategies {
 
         @Override
         public double calculatePayout(RouletteNumber result, double bet) {
-            int v = result.getValue();
+            int v = result.value();
             if (v == 0) return 0;   // 0 je ani párne ani nepárne v ruleta pravidlách
             return (v % 2 == 0) == even ? bet * 2 : 0;
         }
@@ -74,7 +74,7 @@ public final class Strategies {
 
         @Override
         public double calculatePayout(RouletteNumber result, double bet) {
-            int v = result.getValue();
+            int v = result.value();
             if (v == 0) return 0;
             return (low ? v <= 18 : v >= 19) ? bet * 2 : 0;
         }
@@ -96,7 +96,7 @@ public final class Strategies {
 
         @Override
         public double calculatePayout(RouletteNumber result, double bet) {
-            int v = result.getValue();
+            int v = result.value();
             if (v == 0) return 0;
             // Stĺpec 1: 1,4,7,10... (v%3==1), Stĺpec 2: 2,5,8... (v%3==2), Stĺpec 3: 3,6,9... (v%3==0)
             int col = (v % 3 == 0) ? 3 : v % 3;
@@ -120,7 +120,7 @@ public final class Strategies {
 
         @Override
         public double calculatePayout(RouletteNumber result, double bet) {
-            int v = result.getValue();
+            int v = result.value();
             if (v == 0) return 0;
             return ((v - 1) / 12 + 1) == dozen ? bet * 3 : 0;
         }

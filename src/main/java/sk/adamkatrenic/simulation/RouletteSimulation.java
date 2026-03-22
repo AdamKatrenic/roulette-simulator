@@ -203,7 +203,7 @@ public class RouletteSimulation {
     static void chiSquareTest(RouletteEngine engine, int rounds) {
         int[] counts = new int[37];
         for (int i = 0; i < rounds; i++) {
-            counts[engine.spin().getValue()]++;
+            counts[engine.spin().value()]++;
         }
 
         double expected = (double) rounds / 37.0;

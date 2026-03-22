@@ -47,7 +47,7 @@ class RouletteEngineTest {
         void spinReturnsNumberInRange() {
             for (int i = 0; i < 10_000; i++) {
                 RouletteNumber r = engine.spin();
-                assertThat(r.getValue()).isBetween(0, 36);
+                assertThat(r.value()).isBetween(0, 36);
             }
         }
 
@@ -56,7 +56,7 @@ class RouletteEngineTest {
         void zeroIsGreen() {
             // Prechádzame spiny kým nenájdeme 0
             RouletteNumber zero = spinUntil(engine, 0);
-            assertThat(zero.getColor()).isEqualTo(Color.GREEN);
+            assertThat(zero.color()).isEqualTo(Color.GREEN);
         }
 
         @Test
@@ -65,7 +65,7 @@ class RouletteEngineTest {
             int[] redNumbers = {1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36};
             for (int n : redNumbers) {
                 RouletteNumber r = spinUntil(engine, n);
-                assertThat(r.getColor())
+                assertThat(r.color())
                     .as("Číslo %d by malo byť červené", n)
                     .isEqualTo(Color.RED);
             }
@@ -77,7 +77,7 @@ class RouletteEngineTest {
             int[] blackNumbers = {2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35};
             for (int n : blackNumbers) {
                 RouletteNumber r = spinUntil(engine, n);
-                assertThat(r.getColor())
+                assertThat(r.color())
                     .as("Číslo %d by malo byť čierne", n)
                     .isEqualTo(Color.BLACK);
             }
@@ -89,7 +89,7 @@ class RouletteEngineTest {
             int[] counts = new int[37];
             int rounds = 370_000;
             RouletteEngine e = new RouletteEngine(new Random(99L));
-            for (int i = 0; i < rounds; i++) counts[e.spin().getValue()]++;
+            for (int i = 0; i < rounds; i++) counts[e.spin().value()]++;
 
             double expected = rounds / 37.0;
             double chi2 = 0;
@@ -343,7 +343,7 @@ class RouletteEngineTest {
         RouletteEngine fresh = new RouletteEngine(new Random());
         for (int i = 0; i < 100_000; i++) {
             RouletteNumber r = fresh.spin();
-            if (r.getValue() == target) return r;
+            if (r.value() == target) return r;
         }
         throw new AssertionError("Číslo " + target + " sa neobjavilo po 100 000 spinoch.");
     }

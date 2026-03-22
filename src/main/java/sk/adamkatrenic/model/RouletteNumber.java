@@ -1,14 +1,11 @@
 package sk.adamkatrenic.model;
 
-public class RouletteNumber {
-    private final int value;
-    private final Color color;
+public record RouletteNumber(int value, Color color) {
 
-    public RouletteNumber(int value, Color color) {
-        this.value = value;
-        this.color = color;
+    public RouletteNumber {
+        if (value < 0 || value > 36)
+            throw new IllegalArgumentException("Hodnota musí byť 0–36, dostalo: " + value);
+        if (color == null)
+            throw new IllegalArgumentException("Farba nesmie byť null.");
     }
-
-    public int getValue() { return value; }
-    public Color getColor() { return color; }
 }
